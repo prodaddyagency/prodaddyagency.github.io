@@ -1,3 +1,9 @@
+/* ---------- SECURITY: clickjacking guard ----------
+   If another website tries to show this site inside a hidden frame,
+   break out of it. (GitHub Pages can not send X-Frame-Options.) */
+if (window.top !== window.self) {
+  try { window.top.location = window.self.location.href; } catch (e) { document.documentElement.innerHTML = ""; }
+}
 /* =============================================================
    ProDaddy Agency – page behaviour
    -------------------------------------------------------------
